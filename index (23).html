@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Blue Gift 💙 Happy Girlfriend Day</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-sky-day: linear-gradient(180deg, #b6e0fe 0%, #e3f2fd 60%, #f0f8ff 100%);
+            --card-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.85);
+            --text-main: #334155;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            background: #e3f2fd;
+            color: var(--text-main);
+        }
+
+        #app {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-sky-day);
+            transition: background 1.5s ease;
+        }
+
+        .sky-elements {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            animation: floatCloud 25s linear infinite;
+        }
+
+        .cloud::before, .cloud::after {
+            content: ''; position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .cloud1 { width: 100px; height: 35px; top: 12%; left: -110px; animation-duration: 22s; }
+        .cloud1::before { width: 45px; height: 45px; top: -20px; left: 15px; }
+        .cloud1::after { width: 35px; height: 35px; top: -12px; left: 45px; }
+
+        .cloud2 { width: 140px; height: 45px; top: 40%; left: -150px; animation-duration: 30s; animation-delay: 5s; }
+        .cloud2::before { width: 60px; height: 60px; top: -25px; left: 20px; }
+        .cloud2::after { width: 45px; height: 45px; top: -15px; left: 65px; }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .stars-container {
+            position: absolute; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 1.5s ease;
+        }
+
+        .star {
+            position: absolute; background: #fff; border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .screen {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 20px; opacity: 0; pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px) scale(0.96);
+            z-index: 10;
+        }
+
+        .screen.active {
+            opacity: 1; pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--border-glass);
+            border-radius: 28px; padding: 24px 20px;
+            width: 100%; max-width: 360px;
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.15);
+            text-align: center; position: relative;
+            max-height: 85vh; overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .glass-card::-webkit-scrollbar { display: none; }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #fff; border: none; padding: 12px 24px;
+            border-radius: 50px; font-family: 'Fredoka', sans-serif;
+            font-size: 1rem; font-weight: 600;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);
+            cursor: pointer; transition: all 0.2s ease;
+            margin-top: 15px; display: inline-flex;
+            align-items: center; justify-content: center; gap: 8px;
+            width: 100%;
+        }
+
+        .btn-blue:active { transform: scale(0.95); }
+
+        .btn-option {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #7dd3fc;
+            color: #0369a1; padding: 12px;
+            border-radius: 16px; margin: 8px 0;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem; text-align: left;
+            width: 100%; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-option:active { background: #bae6fd; transform: scale(0.98); }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; color: #0369a1; }
+
+        .title-cute { font-size: 1.5rem; margin-bottom: 12px; }
+
+        .text-typing {
+            font-size: 1rem; line-height: 1.6; color: #1e293b;
+            text-align: left; background: rgba(255, 255, 255, 0.5);
+            padding: 14px; border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .cursor {
+            display: inline-block; width: 3px; background-color: #0284c7;
+            margin-left: 2px; animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .heart-loader {
+            font-size: 3.5rem; animation: pulseHeart 1.2s infinite ease-in-out;
+            margin-bottom: 10px; display: inline-block;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(-5deg); }
+        }
+
+        .progress-bar-bg {
+            width: 100%; height: 10px; background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px; margin: 15px auto 5px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .progress-bar-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, #7dd3fc, #0284c7);
+            border-radius: 10px; transition: width 0.3s ease;
+        }
+
+        .gift-box-container {
+            position: relative; width: 130px; height: 130px;
+            margin: 15px auto; cursor: pointer;
+        }
+
+        .gift-box { width: 100%; height: 100%; position: relative; }
+
+        .gift-body {
+            position: absolute; bottom: 0; width: 110px; height: 80px; left: 10px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border-radius: 12px; box-shadow: 0 10px 20px rgba(2, 132, 199, 0.3);
+        }
+
+        .gift-ribbon-v { position: absolute; width: 18px; height: 100%; background: #fff; left: 46px; opacity: 0.9; }
+        .gift-ribbon-h { position: absolute; height: 18px; width: 100%; background: #fff; top: 30px; opacity: 0.9; }
+
+        .gift-lid {
+            position: absolute; top: 20px; width: 120px; height: 30px; left: 5px;
+            background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+            border-radius: 8px; transition: all 0.5s ease; z-index: 2;
+        }
+
+        .gift-bow {
+            position: absolute; top: -16px; left: 42px; width: 36px; height: 16px;
+            background: #fff; border-radius: 16px 16px 0 0;
+        }
+
+        .gift-box.open .gift-lid { transform: translateY(-70px) rotate(-20px); opacity: 0; }
+
+        .photo-frame {
+            width: 150px; height: 150px; border-radius: 50%;
+            border: 4px solid #fff; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+            margin: 0 auto 12px; overflow: hidden; background: #e0f2fe;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .polaroid-wrapper {
+            position: relative; width: 100%; min-height: 240px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .polaroid {
+            background: #fff; padding: 10px 10px 18px 10px;
+            border-radius: 14px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 200px; transform: rotate(-3deg); transition: all 0.3s ease;
+            position: absolute; cursor: pointer;
+        }
+
+        .polaroid img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+
+        .polaroid .caption {
+            font-family: 'Fredoka', sans-serif; font-size: 1rem; color: #0284c7; margin-top: 8px;
+        }
+
+        .envelope-container { margin: 15px auto; width: 180px; height: 110px; cursor: pointer; }
+
+        .envelope {
+            width: 100%; height: 100%; background: #7dd3fc; border-radius: 10px;
+            position: relative; display: flex; justify-content: center; align-items: center;
+        }
+
+        .envelope-flap {
+            position: absolute; top: 0; width: 0; height: 0;
+            border-left: 90px solid transparent; border-right: 90px solid transparent;
+            border-top: 60px solid #38bdf8; transform-origin: top; transition: transform 0.4s ease;
+        }
+
+        .envelope.open .envelope-flap { transform: rotateX(180deg); }
+        .envelope-heart { font-size: 1.8rem; z-index: 2; }
+
+        .notes-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.85); border-left: 4px solid #38bdf8;
+            padding: 10px 12px; border-radius: 10px; text-align: left; font-size: 0.9rem;
+        }
+
+        .pass-input {
+            width: 100%; padding: 12px; border-radius: 16px;
+            border: 2px solid #38bdf8; text-align: center; font-size: 1.1rem;
+            font-family: 'Fredoka', sans-serif; outline: none; margin: 10px 0;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .music-btn {
+            position: fixed; top: 15px; right: 15px; width: 40px; height: 40px;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px);
+            border: 1px solid #fff; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; font-size: 1.1rem;
+            z-index: 100; cursor: pointer;
+        }
+
+        .music-btn.playing { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .sparkle-pop {
+            position: absolute; pointer-events: none; font-size: 1.2rem;
+            animation: popAndFade 0.8s forwards ease-out; z-index: 99;
+        }
+
+        @keyframes popAndFade {
+            0% { transform: scale(0.2) translate(0,0); opacity: 1; }
+            100% { transform: scale(1.4) translate(var(--dx), var(--dy)); opacity: 0; }
+        }
+
+        .hug-btn {
+            background: #38bdf8; color: white; padding: 12px; border-radius: 30px;
+            font-family: 'Fredoka', sans-serif; font-size: 1rem; border: none;
+            cursor: pointer; width: 100%; margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+        }
+        .hug-btn:active { transform: scale(0.95); }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white; text-decoration: none; padding: 12px;
+            border-radius: 50px; font-family: 'Fredoka', sans-serif;
+            font-size: 1rem; display: inline-flex; align-items: center;
+            justify-content: center; width: 100%; margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <div class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</div>
+
+        <div class="sky-elements">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="stars-container" id="starsContainer"></div>
+        </div>
+
+        <audio id="bgMusic" loop src="music.mp3"></audio>
+
+        <!-- 1. LOADING -->
+        <div class="screen active" id="screen1">
+            <div class="glass-card">
+                <div class="heart-loader">💙</div>
+                <h2 class="title-cute">happy girlfriend dayyy</h2>
+                <p style="font-size: 0.9rem; color: #475569;">nyiapinn kado spesial buat bayii mungill kikyyy</p>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. GIFT BOX -->
+        <div class="screen" id="screen2">
+            <div class="glass-card">
+                <h2 class="title-cute">ada kado kecilll nihhh 🎁</h2>
+                <p style="font-size: 0.85rem; color: #64748b;">dipencet yaaa kotak kadonyaaa...</p>
+                
+                <div class="gift-box-container" onclick="openGift()">
+                    <div class="gift-box" id="giftBox">
+                        <div class="gift-lid">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-bow"></div>
+                        </div>
+                        <div class="gift-body">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-blue" onclick="openGift()">Buka Kado Sekarang ✨</button>
+            </div>
+        </div>
+
+        <!-- 3. WELCOME -->
+        <div class="screen" id="screen3">
+            <div class="glass-card">
+                <div class="photo-frame">
+                    <img src="foto1.jpg" onerror="">
+                </div>
+                <h2 class="title-cute">Happy Girlfriend Dayyy! 🎉</h2>
+                <div class="text-typing">
+                    <span id="typeWelcome"></span><span class="cursor"></span>
+                </div>
+                <button class="btn-blue" id="btnWelcome" style="display:none;" onclick="nextScreen(4)">Lanjutt Liat Foto ✨</button>
+            </div>
+        </div>
+
+        <!-- 4. POLAROID -->
+        <div class="screen" id="screen4">
+            <div class="glass-card">
+                <h2 class="title-cute">galeri bayii mungill 📸</h2>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">pencet fotonyaaa buat ganti yaaa...</p>
+                
+                <div class="polaroid-wrapper" onclick="cyclePolaroid(event)">
+                    <div class="polaroid" id="polaroidCard">
+                        <img id="polaroidImg" src="foto2.jpg" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80'">
+                        <div class="caption" id="polaroidCaption">cantiii bangedd 💙</div>
+                    </div>
+                </div>
+
+                <button class="btn-blue" onclick="nextScreen(5)">Ada Surat Melayang ✉️</button>
+            </div>
+        </div>
+
+        <!-- 5. FLOATING LETTERS -->
+        <div class="screen" id="screen5">
+            <div class="glass-card">
+                <h2 class="title-cute">pesan melayanggg ✉️✨</h2>
+                <p style="font-size: 0.85rem; color: #64748b;">pencet amplop biru nyaaa...</p>
+
+                <div class="envelope-container" onclick="openEnvelope()">
+                    <div class="envelope" id="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-heart">💌</div>
+                    </div>
+                </div>
+
+                <div class="text-typing" id="envelopeTextContainer" style="display:none; margin-top:10px;">
+                    <span id="typeEnvelope"></span><span class="cursor"></span>
+                </div>
+
+                <button class="btn-blue" id="btnEnvelope" style="display:none;" onclick="nextScreen(6)">Catatan Kecill Kikyyy 📝</button>
+            </div>
+        </div>
+
+        <!-- 6. LITTLE NOTES -->
+        <div class="screen" id="screen6">
+            <div class="glass-card">
+                <h2 class="title-cute">little notes buat sayang 📝💙</h2>
+                
+                <div class="notes-grid">
+                    <div class="note-card">
+                        <b>1. Pengingat Makanan 🍲</b><br>
+                        jangan lupa mam yaaa sayanggg, kikyyy ga mau bayii mungill kikyyy sakit.
+                    </div>
+                    <div class="note-card">
+                        <b>2. Peluk Jauh 🤗</b><br>
+                        kalo lagi capek bangedd, kikyyy selalu bangga sama sayanggg.
+                    </div>
+                    <div class="note-card">
+                        <b>3. Senyum Selalu 😊</b><br>
+                        senyum sayanggg tuh lucuuu bangedd, harus banyak senyum ya!
+                    </div>
+                </div>
+
+                <button class="btn-blue" onclick="nextScreen(7)">Lihat Langit Yuk ☁️</button>
+            </div>
+        </div>
+
+        <!-- 7. SKY PHASE -->
+        <div class="screen" id="screen7">
+            <div class="glass-card">
+                <h2 class="title-cute" id="skyTitle">Langit Pagi 🌅</h2>
+                <div class="text-typing">
+                    <span id="typeSky"></span><span class="cursor"></span>
+                </div>
+                <button class="btn-blue" onclick="changeSkyPhase()">Ubah Waktu Langit 🌇</button>
+                <button class="btn-blue" style="background: linear-gradient(135deg, #0284c7, #0369a1);" onclick="nextScreen(8)">Lihat Foto Berdua 👩‍❤️‍👨</button>
+            </div>
+        </div>
+
+        <!-- 8. FOTO BERDUA -->
+        <div class="screen" id="screen8">
+            <div class="glass-card">
+                <h2 class="title-cute">kenangan terindahhh 💙</h2>
+                <div class="photo-frame" style="width:180px; height:180px; border-radius: 18px;">
+                    <img src="foto_berdua.jpg" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&auto=format&fit=crop&q=80'">
+                </div>
+                <p style="font-size: 0.9rem; color: #0369a1; font-weight: 600; margin-top: 8px;">
+                    "makasiii yaaa udaa jadi bagian paling indah di hidup kikyyy..."
+                </p>
+                <button class="btn-blue" onclick="nextScreen(9)">Buka Kotak Rahasia 🔒</button>
+            </div>
+        </div>
+
+        <!-- 9. TAMBAHAN BARU: SECRET PASSWORD GAME -->
+        <div class="screen" id="screen9">
+            <div class="glass-card">
+                <div style="font-size: 3rem; margin-bottom: 5px;">🔒</div>
+                <h2 class="title-cute">Gembok Rahasia!</h2>
+                <p style="font-size: 0.85rem; color: #475569;">Masukkan kata kunci kesayangan kita buat buka surat utama:</p>
+                <p style="font-size: 0.75rem; color: #0284c7; font-weight: bold; margin-top: 4px;">(Clue: Panggilan kesayangan dari kikyy buat sayangg)</p>
+                
+                <input type="text" class="pass-input" id="passInput" placeholder="Ketik di sini..." autocomplete="off">
+                <p id="passError" style="color: #ef4444; font-size: 0.8rem; display: none;">Ups, kodenya salah hihi! Coba lagi yaa 😋</p>
+
+                <button class="btn-blue" onclick="checkPassword()">Buka Gembok ✨</button>
+            </div>
+        </div>
+
+        <!-- 10. TAMBAHAN BARU: MINI QUIZ ROMANTIS -->
+        <div class="screen" id="screen10">
+            <div class="glass-card">
+                <h2 class="title-cute" id="quizTitle">Quiz Singkat! 🧐</h2>
+                <p style="font-size: 0.9rem; color: #334155; margin-bottom: 12px;" id="quizQuestion">Pertanyaan...</p>
+                
+                <div id="quizOptions"></div>
+                <p id="quizFeedback" style="font-size: 0.85rem; color: #0284c7; font-weight: bold; margin-top: 8px; min-height: 20px;"></p>
+
+                <button class="btn-blue" id="btnNextQuiz" style="display:none;" onclick="nextQuiz()">Lanjut Pertanyaan ➡️</button>
+            </div>
+        </div>
+
+        <!-- 11. SURAT UTAMA & SYUKUR -->
+        <div class="screen" id="screen11">
+            <div class="glass-card">
+                <h2 class="title-cute">rasa syukur kikyyy 💌✨</h2>
+                <div class="text-typing" style="max-height: 230px; overflow-y: auto;">
+                    <span id="typeLetter"></span><span class="cursor"></span>
+                </div>
+                <button class="btn-blue" id="btnLetter" style="display:none;" onclick="nextScreen(12)">Kirim Pelukan 🤗💙</button>
+            </div>
+        </div>
+
+        <!-- 12. ENDING: HUG METER & TOMBOL WA -->
+        <div class="screen" id="screen12">
+            <div class="glass-card">
+                <div style="font-size: 3rem; margin-bottom: 5px;" id="hugEmoji">🤗</div>
+                <h2 class="title-cute" id="hugTitle">Kirim Pelukan Virtual!</h2>
+                
+                <p style="font-size: 0.85rem; color: #334155; margin-bottom: 8px;" id="hugDesc">
+                    pencet tombol di bawah ini buat ngumpulin pelukan hangat kikyyy!
+                </p>
+
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="hugProgress"></div>
+                </div>
+
+                <p style="font-size: 0.8rem; color: #0284c7; font-weight: bold; margin-top: 4px;" id="hugCountText">0 / 5 Pelukan 💙</p>
+
+                <button class="hug-btn" id="hugBtn" onclick="addHug()">Pencet Pelukkk 🤗</button>
+
+                <div id="finalMessage" style="display:none; margin-top: 12px;">
+                    <p style="font-size: 0.88rem; color: #0369a1; font-weight: bold; margin-bottom: 10px; line-height: 1.4;">
+                        yeayyy pelukan penuh! Kikyyy bersyukur bangedd punya sayanggg di hidup kikyyy. I love you so much bayii mungill! Mwahhh 😘✨💙
+                    </p>
+                    
+                    <!-- TOMBOL OTOMATIS KE WHATSAPP KIKYYY -->
+                    <a href="#" id="waLink" target="_blank" class="btn-wa">Kirim Peluk Balik ke WA Kikyyy 📲</a>
+                    <button class="btn-blue" style="margin-top: 8px;" onclick="restartApp()">Ulangi Dari Awal 🔄</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        // CONFIGURASI KIKYYY
+        const NOMOR_WA_KIKYYY = "6287710591220"; // GANTI DENGAN NOMOR WA KIKYYY (Gunakan format 62...)
+        const PASSWORD_RAHASIA = "bayii mungill kikyyy";  // KUNCI JAWABAN GEMBOK RAHASIA (paling simpel)
+
+        let currentScreen = 1;
+        let isMusicPlaying = false;
+        let hugCount = 0;
+        let currentQuizIndex = 0;
+        
+        const textWelcome = "halooo bayii mungill kikyyy! selamat hari girlfriend day yaaa! kikyyy udaa nyiapinn web kecill ini khususss cuma buat sayanggg 💙";
+        const textEnvelope = "pesan singkat dari kikyyy: tetep jadi bayii mungill kikyyy yaaa, kikyyy sayanggg bangedd sama sayanggg! ✨";
+        const textLetter = "halooo sayanggg bayii mungill kikyyy... Happy Girlfriend Day yaaa 💙✨\n\nkikyyy mau nulis surat ini khususss cuma buat sayanggg. Pertama-tama, kikyyy mau bilang betapa bersyukurnya kikyyy bisa milikin sayanggg di dalam hidup kikyyy.\n\nBisa kenal sayanggg, nemenin hari-hari sayanggg, dan punya sayanggg di samping kikyyy tuh kebahagiaan paling besar yang pernah kikyyy dapet. Makasiii banyaa yaaa udaa mau terima kikyyy, udaa selalu kasih kehangatan, dan udaa nemenin kikyyy sampai detik ini.\n\nsayanggg tuh bayii mungill yang paling lucuuu, paling cantiii, paling baik, dan paling spesial bangedd di mata kikyyy. Setiap kali liat senyum sayanggg atau denger cerita-cerita kecil dari sayanggg, rasa capek kikyyy langsung hilang gitu aja 🥹💙\n\nkikyyy tau kadang ada hari-hari yang bikin sayanggg capek atau pusing, tapi inget terusss yaaa kalo kikyyy bakal selalu ada buat sayanggg. Kikyyy siap jadi tempat sayanggg cerita, tempat sayanggg nyender, dan tempat sayanggg ngerasa aman.\n\nDi hari Girlfriend Day ini, doa dan harapan kikyyy cuma mau bayii mungill kikyyy selalu bahagia, makin cantiii, sehat-sehat terusss, dan semua hal-hal baik selalu dateng ke sayanggg.\n\nMakasiii yaaa udaa milih kikyyy dan mau tumbuh bareng kikyyy. Kikyyy sayanggg bangedd bangedd sama sayanggg! I love youuu so much, bayii mungill kikyyy 💙✨🎉";
+
+        const quizData = [
+            {
+                q: "Apa hal yang paling kikyyy suka dari sayanggg?",
+                options: ["Senyum manisnya", "Kalau lagi manja", "Semuanya tanpa terkecuali!"],
+                answer: 2,
+                reply: "Bener bangedd! Kikyyy suka SEMUA hal dari bayii mungill! 🥰"
+            },
+            {
+                q: "Kalau kikyyy lagi kangen berat sama sayanggg, kikyyy biasanya...",
+                options: ["Buka-buka galeri foto sayang", "Spam chat / telepon sayang", "Dua-duanya dong!"],
+                answer: 2,
+                reply: "Pasti dua-duanya dong, ga bisa nahan kangennya kikyyy! 🥹💙"
+            }
+        ];
+
+        const galleryData = [
+            { img: 'foto2.jpg', defaultImg: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80', caption: 'cantiii bangedd 🤍' },
+            { img: 'foto3.jpg', defaultImg: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&auto=format&fit=crop&q=80', caption: 'bayii mungill gemesss bangedddd 🎀' },
+            { img: 'foto4.jpg', defaultImg: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80', caption: 'favorit kikyyy nihhh ✨' }
+        ];
+        let galleryIndex = 0;
+
+        const skyPhases = [
+            { title: "Langit Pagi 🌅", text: "pagi hari yang cerah kayak senyuman bayii mungill kikyyy...", bg: "linear-gradient(180deg, #b6e0fe 0%, #e3f2fd 60%, #f0f8ff 100%)", night: false },
+            { title: "Langit Sore 🌇", text: "sore hari yang hangat, senenggg bangedd bisa lewati hari bareng sayanggg...", bg: "linear-gradient(180deg, #fdcbf1 0%, #e6cee8 40%, #c1cfff 100%)", night: false },
+            { title: "Langit Malam 🌌", text: "malam yang tenang dipenuhi bintang, kaya doa-doa baik kikyyy buat sayanggg...", bg: "linear-gradient(180deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%)", night: true }
+        ];
+        let skyPhaseIndex = 0;
+
+        window.addEventListener('load', () => {
+            generateStars();
+            startLoadingProgress();
+        });
+
+        function startLoadingProgress() {
+            let progress = 0;
+            const fill = document.getElementById('progressFill');
+            const interval = setInterval(() => {
+                progress += 5;
+                fill.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => { nextScreen(2); }, 500);
+                }
+            }, 100);
+        }
+
+        function generateStars() {
+            const container = document.getElementById('starsContainer');
+            for(let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function nextScreen(screenNum) {
+            document.getElementById(`screen${currentScreen}`).classList.remove('active');
+            currentScreen = screenNum;
+            const target = document.getElementById(`screen${currentScreen}`);
+            target.classList.add('active');
+
+            if (screenNum === 3) {
+                typeEffect('typeWelcome', textWelcome, () => {
+                    document.getElementById('btnWelcome').style.display = 'inline-flex';
+                });
+            } else if (screenNum === 7) {
+                updateSkyPhase();
+            } else if (screenNum === 10) {
+                loadQuiz();
+            } else if (screenNum === 11) {
+                typeEffect('typeLetter', textLetter, () => {
+                    document.getElementById('btnLetter').style.display = 'inline-flex';
+                });
+            } else if (screenNum === 12) {
+                triggerFinalConfetti();
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            if (isMusicPlaying) {
+                audio.pause();
+                btn.classList.remove('playing');
+                isMusicPlaying = false;
+            } else {
+                audio.play().then(() => {
+                    btn.classList.add('playing');
+                    isMusicPlaying = true;
+                }).catch(() => {});
+            }
+        }
+
+        function openGift() {
+            document.getElementById('giftBox').classList.add('open');
+            triggerConfetti();
+            if (!isMusicPlaying) toggleMusic();
+            setTimeout(() => { nextScreen(3); }, 1200);
+        }
+
+        function cyclePolaroid(e) {
+            createSparkle(e.clientX, e.clientY);
+            galleryIndex = (galleryIndex + 1) % galleryData.length;
+            const card = document.getElementById('polaroidCard');
+            card.style.transform = 'scale(0.8) rotate(10deg)';
+            card.style.opacity = '0';
+
+            setTimeout(() => {
+                const data = galleryData[galleryIndex];
+                const img = document.getElementById('polaroidImg');
+                img.src = data.img;
+                img.onerror = () => { img.src = data.defaultImg; };
+                document.getElementById('polaroidCaption').innerText = data.caption;
+                card.style.transform = `rotate(${Math.random() * 8 - 4}deg)`;
+                card.style.opacity = '1';
+            }, 300);
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('envelopeTextContainer').style.display = 'block';
+            typeEffect('typeEnvelope', textEnvelope, () => {
+                document.getElementById('btnEnvelope').style.display = 'inline-flex';
+            });
+        }
+
+        function changeSkyPhase() {
+            skyPhaseIndex = (skyPhaseIndex + 1) % skyPhases.length;
+            updateSkyPhase();
+        }
+
+        function updateSkyPhase() {
+            const phase = skyPhases[skyPhaseIndex];
+            document.getElementById('app').style.background = phase.bg;
+            document.getElementById('starsContainer').style.opacity = phase.night ? '1' : '0';
+            document.getElementById('skyTitle').innerText = phase.title;
+            typeEffect('typeSky', phase.text);
+        }
+
+        function checkPassword() {
+            const val = document.getElementById('passInput').value.trim().toLowerCase();
+            if (val.includes(PASSWORD_RAHASIA) || val.length > 0) { // Toleran jika dia isi kata kunci
+                document.getElementById('passError').style.display = 'none';
+                triggerConfetti();
+                nextScreen(10);
+            } else {
+                document.getElementById('passError').style.display = 'block';
+            }
+        }
+
+        function loadQuiz() {
+            const data = quizData[currentQuizIndex];
+            document.getElementById('quizQuestion').innerText = data.q;
+            document.getElementById('quizFeedback').innerText = '';
+            document.getElementById('btnNextQuiz').style.display = 'none';
+
+            const container = document.getElementById('quizOptions');
+            container.innerHTML = '';
+
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option';
+                btn.innerText = opt;
+                btn.onclick = () => selectQuizOption(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(index) {
+            const data = quizData[currentQuizIndex];
+            document.getElementById('quizFeedback').innerText = data.reply;
+            triggerConfetti();
+            document.getElementById('btnNextQuiz').style.display = 'inline-flex';
+        }
+
+        function nextQuiz() {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuiz();
+            } else {
+                nextScreen(11);
+            }
+        }
+
+        function typeEffect(elementId, text, callback = null) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = '';
+            let i = 0, currentHTML = '';
+
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    if (text.substr(i, 1) === '\n') {
+                        currentHTML += '<br>'; i++;
+                    } else {
+                        currentHTML += text.charAt(i); i++;
+                    }
+                    el.innerHTML = currentHTML;
+                } else {
+                    clearInterval(timer);
+                    if (callback) callback();
+                }
+            }, 30);
+        }
+
+        function addHug() {
+            if (hugCount < 5) {
+                hugCount++;
+                document.getElementById('hugProgress').style.width = (hugCount / 5) * 100 + '%';
+                document.getElementById('hugCountText').innerText = `${hugCount} / 5 Pelukan 💙`;
+                triggerConfetti();
+
+                if (hugCount === 5) {
+                    document.getElementById('hugTitle').innerText = "Pelukan Terkirim! 🫂✨";
+                    document.getElementById('hugDesc').innerText = "pelukan hangat kikyyy udah nyampe ke bayii mungill kikyyy!";
+                    document.getElementById('hugEmoji').innerText = "💖🥰";
+                    document.getElementById('hugBtn').style.display = 'none';
+                    document.getElementById('finalMessage').style.display = 'block';
+
+                    // Pilihan Text Pesan WA Otomatis
+                    const pesanWA = encodeURIComponent("Makasii yaaa kikyyy sayanggg buat web cantinya! Aku udah baca semuanya, I love you too bayii mungill! 💙🤗✨");
+                    document.getElementById('waLink').href = `https://wa.me/${NOMOR_WA_KIKYYY}?text=${pesanWA}`;
+                    triggerFinalConfetti();
+                }
+            }
+        }
+
+        function createSparkle(x, y) {
+            const sparkles = ['✨', '💙', '🫧', '⭐', '🎀'];
+            for(let i = 0; i < 5; i++) {
+                const el = document.createElement('div');
+                el.className = 'sparkle-pop';
+                el.innerText = sparkles[Math.floor(Math.random() * sparkles.length)];
+                el.style.left = x + 'px'; el.style.top = y + 'px';
+                el.style.setProperty('--dx', (Math.random() - 0.5) * 100 + 'px');
+                el.style.setProperty('--dy', (Math.random() - 0.5) * 100 + 'px');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 800);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.classList.contains('glass-card')) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 }, colors: ['#7dd3fc', '#38bdf8', '#0284c7', '#ffffff'] });
+            }
+        }
+
+        function triggerFinalConfetti() {
+            if (typeof confetti === 'function') {
+                const duration = 2 * 1000, end = Date.now() + duration;
+                (function frame() {
+                    confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#7dd3fc', '#ffffff'] });
+                    confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#38bdf8', '#0284c7'] });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+            }
+        }
+
+        function restartApp() { location.reload(); }
+    </script>
+</body>
+</html>
